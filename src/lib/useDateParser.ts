@@ -23,7 +23,7 @@ export function useDateParser() {
       setError(null)
 
       try {
-        const response = await fetch('/portfolio/api/parse-date', {
+        const response = await fetch('/api/parse-date', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

@@ -208,7 +208,7 @@ export function ShadA() {
         zone={
           <AspectRatio ratio={16 / 9} className="bg-muted rounded-lg">
             <Image
-              src="/portfolio/images/RapidTech.png"
+              src="/images/RapidTech.png"
               alt="A thumbnail of the RapidTech webpage"
               fill
               className="object-cover"

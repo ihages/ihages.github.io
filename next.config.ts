@@ -2,7 +2,7 @@ import type {NextConfig} from 'next'
 import path from 'path'
 
 const nextConfig: NextConfig = {
-  basePath: '/portfolio',
+  basePath: '/',
   reactStrictMode: true,
   trailingSlash: false,
   images: {

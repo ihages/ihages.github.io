@@ -19,12 +19,7 @@ export default function Footer() {
         <p className="!mb-0">Isabelle Hageman {currentYear}</p>
       </div>
       <div className="right">
-        <Image
-          src="/portfolio/images/IHlogo.png"
-          width={80}
-          height={80}
-          alt="IH logo"
-        />
+        <Image src="/images/IHlogo.png" width={80} height={80} alt="IH logo" />
       </div>
     </footer>
   )

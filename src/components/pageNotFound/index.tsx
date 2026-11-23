@@ -19,7 +19,7 @@ export default function PageNotFound() {
         </ThemeProvider>
         <Image
           className="not-found-img"
-          src="/portfolio/images/404Screen.png"
+          src="/images/404Screen.png"
           alt="could not find this page"
           width={0}
           height={0}

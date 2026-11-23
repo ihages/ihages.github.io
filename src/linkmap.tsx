@@ -6,14 +6,14 @@ export type Page = {
 export const LinkMap: Page[] = [
   {
     name: 'Home',
-    url: '/portfolio/',
+    url: '/',
   },
   {
     name: 'Resume',
-    url: '/portfolio/resume',
+    url: '/resume',
   },
   {
     name: 'Galleries',
-    url: '/portfolio/galleries',
+    url: '/galleries',
   },
 ]

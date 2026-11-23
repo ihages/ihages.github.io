@@ -18,7 +18,7 @@ export default function Breadcrumbs() {
         separator="&#9733;"
         className="custom-breadcrumbs"
       >
-        <mui.Link href="/portfolio" underline="hover" color="inherit">
+        <mui.Link href="" underline="hover" color="inherit">
           Home
         </mui.Link>
         {pathlist.map((crumb, index) => {

@@ -16,4 +16,4 @@ Feel free to add to the issues list with recommendations and/or bugs.
 
 ## For non-developers:
 
-You're probably looking for this: https://ihages.github.io/portfolio/
+You're probably looking for this: https://ihages.github.io/

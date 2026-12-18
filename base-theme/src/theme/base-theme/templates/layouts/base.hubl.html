@@ -1,0 +1,95 @@
+<!--
+  templateType: none
+-->
+<!doctype html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+  <head>
+    <meta charset="utf-8" />
+    {% if page_meta.html_title or pageTitle %}
+    <title>{{ page_meta.html_title or pageTitle }}</title>
+    {% endif %} {% if brand_settings.primaryFavicon.src %}
+    <link rel="shortcut icon" href="{{ brand_settings.primaryFavicon.src }}" />
+    {% endif %}
+    <meta name="description" content="{{ page_meta.meta_description }}" />
+    {{ require_css(get_asset_url('../../styles/theme.css')) }} {# To see a full
+    list of what is included via standard_footer_includes please reference this
+    article:
+    https://developers.hubspot.com/docs/cms/hubl/variables#required-page-template-variables
+    #} {{ standard_header_includes }}
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-header__nav" aria-label="Primary navigation">
+        <a class="site-header__logo" href="/">
+          <img
+            src="{{ get_asset_url('../../assets/IHlogo.png') }}"
+            width="24"
+            height="24"
+            alt="IH logo"
+          />
+        </a>
+        <a href="/">Home</a>
+        <a href="/resume">Resume</a>
+        <a href="/galleries">Galleries</a>
+        <a href="/blog">Blog</a>
+      </nav>
+    </header>
+    <nav
+      class="site-breadcrumbs"
+      aria-label="Breadcrumb"
+      data-site-breadcrumbs
+      hidden
+    >
+      <ol data-site-breadcrumb-list></ol>
+    </nav>
+    {% require_js position="footer" %}
+    <script>
+      (() => {
+        const breadcrumbs = document.querySelector('[data-site-breadcrumbs]');
+        const list = document.querySelector('[data-site-breadcrumb-list]');
+        const segments = window.location.pathname
+          .split('/')
+          .filter(Boolean)
+          .filter((segment) => segment.toLowerCase() !== 'rendered');
+
+        if (!breadcrumbs || !list || segments.length === 0) return;
+
+        const links = [{ label: 'Home', path: '/' }];
+        segments.forEach((segment, index) => {
+          links.push({
+            label:
+              index === segments.length - 1 && document.title
+                ? document.title
+                : decodeURIComponent(segment)
+                    .replace(/-/g, ' ')
+                    .replace(/\b\w/g, (character) => character.toUpperCase()),
+            path: `/${segments.slice(0, index + 1).join('/')}`,
+          });
+        });
+
+        links.forEach(({ label, path }, index) => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = new URL(path, window.location.origin).href;
+          link.textContent = label;
+
+          if (index === links.length - 1)
+            link.setAttribute('aria-current', 'page');
+
+          item.append(link);
+          list.append(item);
+        });
+
+        breadcrumbs.hidden = false;
+      })();
+    </script>
+    {% end_require_js %}
+    <div class="body-wrapper {{ builtin_body_classes }}">
+      {% block body %} {% endblock body %}
+    </div>
+    {# To see a full list of what is included via standard_footer_includes
+    please reference this article:
+    https://developers.hubspot.com/docs/cms/hubl/variables#required-page-template-variables
+    #} {{ standard_footer_includes }}
+  </body>
+</html>

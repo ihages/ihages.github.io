@@ -16,4 +16,8 @@ export const LinkMap: Page[] = [
     name: 'Galleries',
     url: '/galleries',
   },
+  {
+    name: 'Blog',
+    url: '/blog',
+  },
 ]

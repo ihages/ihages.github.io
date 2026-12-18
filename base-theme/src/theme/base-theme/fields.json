@@ -1,0 +1,11 @@
+[
+  {
+    "type": "Color",
+    "name": "brand_color",
+    "label": "Primary Color",
+    "default": {
+      "color": "#c63939",
+      "opacity": 100
+    }
+  }
+]

@@ -45,6 +45,7 @@ export function CmsFrame({src, title}: CmsFrameProps) {
       disconnect()
 
       frameWindow = iframe.contentWindow
+      // The rendered route serves CMS HTML on this origin so it can be measured here.
       frameDocument = iframe.contentDocument
       if (!frameWindow || !frameDocument) return
 

@@ -21,7 +21,9 @@ export async function GET(_request: Request, {params}: RenderedCmsPageContext) {
   }
 
   const {html, url} = await getRenderedCmsPage(page.id)
+  // Keep relative assets and links in the fetched HTML pointed at HubSpot.
   const base = `<base href="${escapeHtmlAttribute(url)}">`
+  // The parent Next.js layout already renders these site-shell elements.
   const contentOnlyHtml = html
     .replace(
       /<header\b[^>]*class=["'][^"']*\bsite-header\b[^"']*["'][^>]*>[\s\S]*?<\/header>/i,

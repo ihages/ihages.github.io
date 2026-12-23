@@ -6,10 +6,17 @@ import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 import * as mui from '@mui/material'
 import {useTheme} from '@/utils/mui-theme'
+import {useEffect, useState} from 'react'
 
 export default function Breadcrumbs() {
-  const pathname = usePathname().replace('/', ' ').trimStart()
+  const currentPath = usePathname()
+  const pathname = currentPath.replace('/', ' ').trimStart()
   const pathlist = pathname.split('/')
+  const [documentTitle, setDocumentTitle] = useState('')
+
+  useEffect(() => {
+    setDocumentTitle(document.title)
+  }, [currentPath])
 
   return (
     <mui.ThemeProvider theme={useTheme()}>
@@ -33,9 +40,13 @@ export default function Breadcrumbs() {
               color={index !== pathlist.length - 1 ? 'inherit' : 'text.primary'}
               sx={{textTransform: 'capitalize'}}
             >
-              {crumb
-                .replace(/-/g, ' ')
-                .replace(/\b\w/g, (char) => char.toUpperCase())}
+              {index === pathlist.length - 1 &&
+              /^\/blog\/[^/]+$/.test(currentPath) &&
+              documentTitle
+                ? documentTitle
+                : crumb
+                    .replace(/-/g, ' ')
+                    .replace(/\b\w/g, (char) => char.toUpperCase())}
             </mui.Link>
           )
         })}

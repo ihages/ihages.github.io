@@ -17,3 +17,8 @@ Feel free to add to the issues list with recommendations and/or bugs.
 ## For non-developers:
 
 You're probably looking for this: https://ihages.github.io/
+
+## HubSpot CMS
+
+See the [HubSpot CMS developer guide](./docs/hubspot/README.md) for the theme,
+HubL templates, React modules, CMS API integration, and iframe rendering flow.

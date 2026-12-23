@@ -1,0 +1,143 @@
+.card {
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  overflow: hidden;
+  color: #222;
+  background: #fff;
+  border: 1px solid #dedede;
+  border-radius: 0.9rem;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 10%);
+}
+
+.media {
+  display: grid;
+  min-height: 17rem;
+  overflow: hidden;
+  background: #383838;
+  place-items: center;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 17rem;
+  object-fit: cover;
+}
+
+.placeholder {
+  width: 3.5rem;
+  color: #eee;
+}
+
+.placeholder svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.content {
+  padding: 1.75rem 2rem 2rem;
+}
+
+.title,
+.subtitle,
+.description {
+  margin: 0;
+}
+
+.title {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin-top: 1rem;
+  color: #555;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.description {
+  margin-top: 1rem;
+  color: #444;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.25rem;
+  border: 1px solid #333;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.action:hover {
+  transform: translateY(-1px);
+}
+
+.action:focus-visible {
+  outline: 3px solid #6aa9ff;
+  outline-offset: 3px;
+}
+
+.primary {
+  color: #fff;
+  background: #333;
+}
+
+.primary:hover {
+  background: #111;
+}
+
+.secondary {
+  color: #333;
+  background: #fff;
+}
+
+.secondary:hover {
+  color: #fff;
+  background: #333;
+}
+
+@media (max-width: 30rem) {
+  .media,
+  .image {
+    min-height: 13rem;
+    height: 13rem;
+  }
+
+  .content {
+    padding: 1.25rem;
+  }
+
+  .actions {
+    justify-content: stretch;
+  }
+
+  .action {
+    flex: 1 1 auto;
+  }
+}

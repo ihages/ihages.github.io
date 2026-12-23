@@ -1,0 +1,517 @@
+:root {
+  --background: #ffefef;
+  --foreground: #331c22;
+  --card: #ffffff;
+  --card-foreground: #331c22;
+  --popover: #ffffff;
+  --popover-foreground: #331c22;
+  --primary: #c63939;
+  --primary-foreground: #ffffff;
+  --secondary: #ff8585;
+  --secondary-foreground: #522e37;
+  --muted: #fff0f3;
+  --muted-foreground: #6e555d;
+  --accent: #fbefe5;
+  --accent-foreground: #522e37;
+  --destructive: #b70b2a;
+  --destructive-foreground: #ffffff;
+  --border: #eadce1;
+  --input: #eadce1;
+  --ring: #e67070;
+  --chart-1: #e56a84;
+  --chart-2: #d16b86;
+  --chart-3: #bd6c88;
+  --chart-4: #a96d8a;
+  --chart-5: #956e8c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #12151c;
+    --foreground: #f5e9ed;
+    --card: #130c0e;
+    --card-foreground: #fefbfb;
+    --popover: #311723;
+    --popover-foreground: #f5e9ed;
+    --primary: #ff7f7f;
+    --primary-foreground: #1a1115;
+    --secondary: #9f1b3c;
+    --secondary-foreground: #000000;
+    --muted: #2e1f20;
+    --muted-foreground: #b2a2a8;
+    --accent: #5c1f1f;
+    --accent-foreground: #ffffff;
+    --destructive: #a21536;
+    --destructive-foreground: #f5e9ed;
+    --border: #452f36;
+    --input: #452f36;
+    --ring: #e56a84;
+    --chart-1: #e56a84;
+    --chart-2: #d16b86;
+    --chart-3: #bd6c88;
+    --chart-4: #a96d8a;
+    --chart-5: #956e8c;
+  }
+}
+
+/*
+ * Elevate emits its theme tokens on :root after this stylesheet. The extra
+ * element selector gives this semantic-color bridge enough specificity to
+ * keep the prototype palette authoritative without !important.
+ */
+html:root {
+  /* Global text, links, blockquotes, and focus */
+  --hsElevate--heading__textColor: var(--foreground);
+  --hsElevate--captions__fontColor: var(--muted-foreground);
+  --hsElevate--links__fontColor: var(--primary);
+  --hsElevate--quotes__fontColor: var(--foreground);
+  --hsElevate--blockquote__fontColor: var(--foreground);
+  --hsElevate--blockquote__textColor: var(--foreground);
+  --hsElevate--blockquote__backgroundColor: var(--muted);
+  --hsElevate--blockquote__accentColor: var(--primary);
+  --hsElevate--focusRing__innerColor: var(--background);
+  --hsElevate--focusRing__outerColor: var(--ring);
+  --hsElevate--link--primary__fontColor: var(--primary);
+  --hsElevate--link--primary__hover--fontColor: var(--primary);
+  --hsElevate--link--primary__textDecorationColor: var(--primary);
+  --hsElevate--link--primary__hover--textDecorationColor: var(--primary);
+  --hsElevate--link--secondary__fontColor: var(--foreground);
+  --hsElevate--link--secondary__hover--fontColor: var(--primary);
+  --hsElevate--link--secondary__textDecorationColor: var(--foreground);
+  --hsElevate--link--secondary__hover--textDecorationColor: var(--primary);
+
+  /* Section palettes */
+  --hsElevate--section--lightSection--1__backgroundColor: var(--background);
+  --hsElevate--section--lightSection--1__textColor: var(--foreground);
+  --hsElevate--section--lightSection--1__accentColor: var(--primary);
+  --hsElevate--section--lightSection--1__captionColor: var(--muted-foreground);
+  --hsElevate--section--lightSection--1--blockquote__textColor: var(
+    --foreground
+  );
+  --hsElevate--section--lightSection--1--blockquote__backgroundColor: var(
+    --muted
+  );
+  --hsElevate--section--lightSection--1--blockquote__accentColor: var(
+    --primary
+  );
+  --hsElevate--section--lightSection--1--link__fontColor: var(--primary);
+  --hsElevate--section--lightSection--1--link__hover--fontColor: var(--primary);
+  --hsElevate--section--lightSection--1--link__textDecorationColor: var(
+    --primary
+  );
+  --hsElevate--section--lightSection--1--link__hover--textDecorationColor: var(
+    --primary
+  );
+
+  --hsElevate--section--lightSection--2__backgroundColor: var(--card);
+  --hsElevate--section--lightSection--2__textColor: var(--card-foreground);
+  --hsElevate--section--lightSection--2__accentColor: var(--primary);
+  --hsElevate--section--lightSection--2__captionColor: var(--muted-foreground);
+  --hsElevate--section--lightSection--2--blockquote__textColor: var(
+    --card-foreground
+  );
+  --hsElevate--section--lightSection--2--blockquote__backgroundColor: var(
+    --muted
+  );
+  --hsElevate--section--lightSection--2--blockquote__accentColor: var(
+    --primary
+  );
+  --hsElevate--section--lightSection--2--link__fontColor: var(--primary);
+  --hsElevate--section--lightSection--2--link__hover--fontColor: var(--primary);
+  --hsElevate--section--lightSection--2--link__textDecorationColor: var(
+    --primary
+  );
+  --hsElevate--section--lightSection--2--link__hover--textDecorationColor: var(
+    --primary
+  );
+
+  --hsElevate--section--lightSection--3__backgroundColor: var(--muted);
+  --hsElevate--section--lightSection--3__textColor: var(--foreground);
+  --hsElevate--section--lightSection--3__accentColor: var(--primary);
+  --hsElevate--section--lightSection--3__captionColor: var(--muted-foreground);
+  --hsElevate--section--lightSection--3--blockquote__textColor: var(
+    --foreground
+  );
+  --hsElevate--section--lightSection--3--blockquote__backgroundColor: var(
+    --card
+  );
+  --hsElevate--section--lightSection--3--blockquote__accentColor: var(
+    --primary
+  );
+  --hsElevate--section--lightSection--3--link__fontColor: var(--primary);
+  --hsElevate--section--lightSection--3--link__hover--fontColor: var(--primary);
+  --hsElevate--section--lightSection--3--link__textDecorationColor: var(
+    --primary
+  );
+  --hsElevate--section--lightSection--3--link__hover--textDecorationColor: var(
+    --primary
+  );
+
+  --hsElevate--section--darkSection--1__backgroundColor: var(--foreground);
+  --hsElevate--section--darkSection--1__textColor: var(--background);
+  --hsElevate--section--darkSection--1__accentColor: var(--secondary);
+  --hsElevate--section--darkSection--1__captionColor: var(--background);
+  --hsElevate--section--darkSection--1--blockquote__textColor: var(
+    --background
+  );
+  --hsElevate--section--darkSection--1--blockquote__backgroundColor: var(
+    --foreground
+  );
+  --hsElevate--section--darkSection--1--blockquote__accentColor: var(
+    --secondary
+  );
+  --hsElevate--section--darkSection--1--link__fontColor: var(--secondary);
+  --hsElevate--section--darkSection--1--link__hover--fontColor: var(
+    --background
+  );
+  --hsElevate--section--darkSection--1--link__textDecorationColor: var(
+    --secondary
+  );
+  --hsElevate--section--darkSection--1--link__hover--textDecorationColor: var(
+    --background
+  );
+
+  /* Cards */
+  --hsElevate--card--variant1__backgroundColor: var(--card);
+  --hsElevate--card--variant1__textColor: var(--card-foreground);
+  --hsElevate--card--variant1__borderColor: var(--border);
+  --hsElevate--card--variant1__iconColor: var(--primary);
+  --hsElevate--card--variant1__iconBackgroundColor: var(--muted);
+  --hsElevate--card--variant1--link__fontColor: var(--primary);
+  --hsElevate--card--variant1--link__hover--fontColor: var(--primary);
+  --hsElevate--card--variant1--link__textDecorationColor: var(--primary);
+  --hsElevate--card--variant1--link__hover--textDecorationColor: var(--primary);
+
+  --hsElevate--card--variant2__backgroundColor: var(--muted);
+  --hsElevate--card--variant2__textColor: var(--foreground);
+  --hsElevate--card--variant2__borderColor: var(--border);
+  --hsElevate--card--variant2__iconColor: var(--primary);
+  --hsElevate--card--variant2__iconBackgroundColor: var(--card);
+  --hsElevate--card--variant2--link__fontColor: var(--primary);
+  --hsElevate--card--variant2--link__hover--fontColor: var(--primary);
+  --hsElevate--card--variant2--link__textDecorationColor: var(--primary);
+  --hsElevate--card--variant2--link__hover--textDecorationColor: var(--primary);
+
+  --hsElevate--card--variant3__backgroundColor: var(--primary);
+  --hsElevate--card--variant3__textColor: var(--primary-foreground);
+  --hsElevate--card--variant3__borderColor: var(--primary);
+  --hsElevate--card--variant3__iconColor: var(--primary-foreground);
+  --hsElevate--card--variant3__iconBackgroundColor: var(--primary);
+  --hsElevate--card--variant3--link__fontColor: var(--primary-foreground);
+  --hsElevate--card--variant3--link__hover--fontColor: var(
+    --primary-foreground
+  );
+  --hsElevate--card--variant3--link__textDecorationColor: var(
+    --primary-foreground
+  );
+  --hsElevate--card--variant3--link__hover--textDecorationColor: var(
+    --primary-foreground
+  );
+
+  --hsElevate--card--variant4__backgroundColor: var(--accent);
+  --hsElevate--card--variant4__textColor: var(--accent-foreground);
+  --hsElevate--card--variant4__borderColor: var(--border);
+  --hsElevate--card--variant4__iconColor: var(--accent-foreground);
+  --hsElevate--card--variant4__iconBackgroundColor: var(--accent);
+  --hsElevate--card--variant4--link__fontColor: var(--accent-foreground);
+  --hsElevate--card--variant4--link__hover--fontColor: var(--accent-foreground);
+  --hsElevate--card--variant4--link__textDecorationColor: var(
+    --accent-foreground
+  );
+  --hsElevate--card--variant4--link__hover--textDecorationColor: var(
+    --accent-foreground
+  );
+  --hsElevate--cardIcon__color: var(--primary);
+  --hsElevate--cardIcon__fillColor: var(--primary);
+  --hsElevate--cardIcon__backgroundColor: var(--muted);
+  --hsElevate--blogCard__textColor: var(--card-foreground);
+  --hsElevate--blogCardIcon__backgroundColor: var(--muted);
+  --hsElevate--pricingCard__borderColor: var(--border);
+
+  /* Forms */
+  --hsElevate--form__backgroundColor: var(--card);
+  --hsElevate--form__borderColor: var(--border);
+  --hsElevate--formLabel__textColor: var(--card-foreground);
+  --hsElevate--formHelpText__textColor: var(--muted-foreground);
+  --hsElevate--formField__backgroundColor: var(--muted);
+  --hsElevate--formField__borderColor: var(--input);
+  --hsElevate--formField__borderTop: 1px solid var(--input);
+  --hsElevate--formField__borderRight: 1px solid var(--input);
+  --hsElevate--formField__borderBottom: 1px solid var(--input);
+  --hsElevate--formField__borderLeft: 1px solid var(--input);
+  --hsElevate--formFieldInput__textColor: var(--foreground);
+  --hsElevate--formFieldPlaceholder__textColor: var(--muted-foreground);
+  --hsElevate--formFieldCheckboxRadio__fillColor: var(--primary);
+  --hsElevate--formRequired__color: var(--destructive);
+
+  /* Buttons */
+  --hsElevate--button--primary__backgroundColor: var(--primary);
+  --hsElevate--button--primary__textColor: var(--primary-foreground);
+  --hsElevate--button--primary__borderColor: var(--primary);
+  --hsElevate--button--primary__hover--backgroundColor: var(--accent);
+  --hsElevate--button--primary__hover--textColor: var(--accent-foreground);
+  --hsElevate--button--primary__hover--borderColor: var(--accent);
+  --hsElevate--button--primary__active--backgroundColor: var(--secondary);
+  --hsElevate--button--primary__active--textColor: var(--foreground);
+  --hsElevate--button--primary__active--borderColor: var(--secondary);
+
+  --hsElevate--button--secondary__backgroundColor: transparent;
+  --hsElevate--button--secondary__textColor: var(--primary);
+  --hsElevate--button--secondary__borderColor: var(--primary);
+  --hsElevate--button--secondary__hover--backgroundColor: var(--primary);
+  --hsElevate--button--secondary__hover--textColor: var(--primary-foreground);
+  --hsElevate--button--secondary__hover--borderColor: var(--primary);
+  --hsElevate--button--secondary__active--backgroundColor: var(--accent);
+  --hsElevate--button--secondary__active--textColor: var(--accent-foreground);
+  --hsElevate--button--secondary__active--borderColor: var(--accent);
+
+  --hsElevate--button--tertiary__backgroundColor: var(--accent);
+  --hsElevate--button--tertiary__textColor: var(--accent-foreground);
+  --hsElevate--button--tertiary__borderColor: var(--accent);
+  --hsElevate--button--tertiary__hover--backgroundColor: var(--primary);
+  --hsElevate--button--tertiary__hover--textColor: var(--primary-foreground);
+  --hsElevate--button--tertiary__hover--borderColor: var(--primary);
+  --hsElevate--button--tertiary__active--backgroundColor: var(--secondary);
+  --hsElevate--button--tertiary__active--textColor: var(--foreground);
+  --hsElevate--button--tertiary__active--borderColor: var(--secondary);
+
+  --hsElevate--button--accent__backgroundColor: transparent;
+  --hsElevate--button--accent__textColor: var(--primary);
+  --hsElevate--button--accent__borderColor: var(--primary);
+  --hsElevate--button--accent__hover--backgroundColor: var(--primary);
+  --hsElevate--button--accent__hover--textColor: var(--primary-foreground);
+  --hsElevate--button--accent__hover--borderColor: var(--primary);
+  --hsElevate--button--accent__active--backgroundColor: var(--accent);
+  --hsElevate--button--accent__active--textColor: var(--accent-foreground);
+  --hsElevate--button--accent__active--borderColor: var(--accent);
+
+  /* Tags, navigation, and social icons */
+  --hsElevate--tag__fontColor: var(--foreground);
+  --hsElevate--tag__textColor: var(--foreground);
+  --hsElevate--tag__backgroundColor: var(--muted);
+  --hsElevate--tag__borderColor: var(--border);
+  --hsElevate--siteHeader__menuBackgroundColor: var(--card);
+  --hsElevate--siteHeader__menuTextColor: var(--card-foreground);
+  --hsElevate--siteHeader__hover--menuTextColor: var(--primary);
+  --hsElevate--siteHeader__menuAccentColor: var(--primary);
+  --hsElevate--mobileMenu__backgroundColor: var(--card);
+  --hsElevate--mobileMenu__textColor: var(--card-foreground);
+  --hsElevate--mobileMenu__hover--textColor: var(--primary);
+  --hsElevate--mobileMenu__accentColor: var(--primary);
+  --hsElevate--languageSwitcher__backgroundColor: var(--card);
+  --hsElevate--languageSwitcher__textColor: var(--card-foreground);
+  --hsElevate--languageSwitcher__hover--backgroundColor: var(--muted);
+  --hsElevate--languageSwitcher__hover--textColor: var(--foreground);
+  --hsElevate--socialFollowIcon__backgroundColor: var(--muted);
+  --hsElevate--socialFollowIcon__color: var(--foreground);
+  --hsElevate--socialFollowIcon__borderColor: var(--border);
+  --hsElevate--socialFollowIcon__hover--backgroundColor: var(--primary);
+  --hsElevate--socialFollowIcon__hover--color: var(--primary-foreground);
+  --hsElevate--socialFollowIcon__hover--borderColor: var(--primary);
+  --hsElevate--socialFollowIcon__active--backgroundColor: var(--accent);
+  --hsElevate--socialFollowIcon__active--color: var(--accent-foreground);
+  --hsElevate--socialFollowIcon__active--borderColor: var(--accent);
+  --hsElevate--socialShareIcon__backgroundColor: var(--muted);
+  --hsElevate--socialShareIcon__color: var(--foreground);
+  --hsElevate--socialShareIcon__borderColor: var(--border);
+  --hsElevate--socialShareIcon__hover--backgroundColor: var(--primary);
+  --hsElevate--socialShareIcon__hover--color: var(--primary-foreground);
+  --hsElevate--socialShareIcon__hover--borderColor: var(--primary);
+  --hsElevate--socialShareIcon__active--backgroundColor: var(--accent);
+  --hsElevate--socialShareIcon__active--color: var(--accent-foreground);
+  --hsElevate--socialShareIcon__active--borderColor: var(--accent);
+
+  /* Module-level defaults */
+  --hsElevate--richText__textColor: var(--foreground);
+  --hsElevate--richText__accentColor: var(--primary);
+  --hsElevate--richText__linkColor: var(--primary);
+  --hsElevate--richText__linkHoverColor: var(--primary);
+  --hsElevate--richText__textDecorationColor: var(--primary);
+  --hsElevate--richText__linkHoverTextDecorationColor: var(--primary);
+  --hsElevate--featureList__textColor: var(--foreground);
+  --hsElevate--featureList__accentColor: var(--primary);
+  --hsElevate--imageAndText__textColor: var(--foreground);
+  --hsElevate--imageAndText__accentColor: var(--primary);
+  --hsElevate--list__textColor: var(--foreground);
+  --hsElevate--list__accentColor: var(--primary);
+  --hsElevate--list__sectionBackgroundColor: var(--background);
+  --hsElevate--mediaAndSummary__backgroundColor: var(--card);
+  --hsElevate--mediaAndSummary__textColor: var(--card-foreground);
+  --hsElevate--mediaAndSummary__accentColor: var(--primary);
+  --hsElevate--mediaAndSummary__borderColor: var(--border);
+  --hsElevate--mediaAndSummary__labelColor: var(--muted-foreground);
+  --hsElevate--mediaAndSummary__linkFontColor: var(--primary);
+  --hsElevate--mediaAndSummary__linkHoverFontColor: var(--primary);
+  --hsElevate--metrics__textColor: var(--foreground);
+  --hsElevate--metrics__accentColor: var(--primary);
+  --hsElevate--countdownTimer__fillColor: var(--primary);
+  --hsElevate--countdownTimer__borderColor: var(--border);
+  --hsElevate--countdownTimer__textColor: var(--foreground);
+  --hsElevate--countdownTimer__labelTextColor: var(--muted-foreground);
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  margin: 0;
+  flex-direction: column;
+}
+
+.body-wrapper {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+
+.dnd-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* HubSpot DnD layouts use span1 through span12 for their 12-column grid. */
+.row-fluid {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.row-fluid [class*='span'] {
+  /* Keep HubSpot's editor-generated column padding inside each grid width. */
+  box-sizing: border-box;
+  min-height: 1px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .row-fluid {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .row-fluid .span1 {
+    width: 6.3806%;
+  }
+
+  .row-fluid .span2 {
+    width: 14.8911%;
+  }
+
+  .row-fluid .span3 {
+    width: 23.4016%;
+  }
+
+  .row-fluid .span4 {
+    width: 31.9121%;
+  }
+
+  .row-fluid .span5 {
+    width: 40.4225%;
+  }
+
+  .row-fluid .span6 {
+    width: 48.933%;
+  }
+
+  .row-fluid .span7 {
+    width: 57.4435%;
+  }
+
+  .row-fluid .span8 {
+    width: 65.954%;
+  }
+
+  .row-fluid .span9 {
+    width: 74.4645%;
+  }
+
+  .row-fluid .span10 {
+    width: 82.975%;
+  }
+
+  .row-fluid .span11 {
+    width: 91.4855%;
+  }
+}
+
+.site-header {
+  padding: 20px 6%;
+  background-color: var(--secondary);
+  border-bottom: 1px dashed var(--primary);
+  color: var(--foreground);
+  font-family: sans-serif;
+  font-size: large;
+  font-weight: 700;
+}
+
+.site-header__nav {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.site-header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header a:hover,
+.site-header a:focus-visible {
+  text-decoration: underline dotted;
+  text-decoration-color: currentColor;
+  text-underline-offset: 4px;
+}
+
+.site-header__logo {
+  display: inline-flex;
+}
+
+.site-header__logo img {
+  display: block;
+}
+
+.site-breadcrumbs {
+  padding: 16px 6% 0;
+  color: var(--foreground);
+  font-family: sans-serif;
+}
+
+.site-breadcrumbs ol {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-breadcrumbs li:not(:last-child)::after {
+  content: '★';
+}
+
+.site-breadcrumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-breadcrumbs a:hover,
+.site-breadcrumbs a:focus-visible {
+  text-decoration: underline;
+}
+
+.site-breadcrumbs a[aria-current='page'] {
+  color: var(--foreground);
+}

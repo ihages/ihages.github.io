@@ -3,8 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "rm -rf .next/cache",
     "dev": "next dev --turbopack",
     "build": "next build",
+    "prestart": "rm -rf .next/cache",
     "start": "next start",
     "lint": "next lint",
     "lint:fix": "next lint --fix",

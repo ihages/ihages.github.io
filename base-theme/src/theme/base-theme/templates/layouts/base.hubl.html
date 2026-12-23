@@ -2,7 +2,13 @@
   templateType: none
 -->
 <!doctype html>
-<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+<html
+  lang="{{ html_lang }}"
+  {{
+  html_lang_dir
+  }}
+  data-color-mode="{{ theme.color_modes.mode|default('system') }}"
+>
   <head>
     <meta charset="utf-8" />
     {% if page_meta.html_title or pageTitle %}
@@ -16,6 +22,67 @@
     article:
     https://developers.hubspot.com/docs/cms/hubl/variables#required-page-template-variables
     #} {{ standard_header_includes }}
+    <style>
+      html:root {
+        --background: {{ theme.color_modes.light.background.color }};
+        --foreground: {{ theme.color_modes.light.foreground.color }};
+        --card: {{ theme.color_modes.light.card.color }};
+        --card-foreground: {{ theme.color_modes.light.card_foreground.color }};
+        --primary: {{ theme.color_modes.light.primary.color }};
+        --primary-foreground: {{ theme.color_modes.light.primary_foreground.color }};
+        --secondary: {{ theme.color_modes.light.secondary.color }};
+        --muted: {{ theme.color_modes.light.muted.color }};
+        --muted-foreground: {{ theme.color_modes.light.muted_foreground.color }};
+        --accent: {{ theme.color_modes.light.accent.color }};
+        --accent-foreground: {{ theme.color_modes.light.accent_foreground.color }};
+      }
+
+      html:root[data-color-mode='dark'] {
+        --background: {{ theme.color_modes.dark.background.color }};
+        --foreground: {{ theme.color_modes.dark.foreground.color }};
+        --card: {{ theme.color_modes.dark.card.color }};
+        --card-foreground: {{ theme.color_modes.dark.card_foreground.color }};
+        --popover: #311723;
+        --popover-foreground: {{ theme.color_modes.dark.foreground.color }};
+        --primary: {{ theme.color_modes.dark.primary.color }};
+        --primary-foreground: {{ theme.color_modes.dark.primary_foreground.color }};
+        --secondary: {{ theme.color_modes.dark.secondary.color }};
+        --secondary-foreground: #000000;
+        --muted: {{ theme.color_modes.dark.muted.color }};
+        --muted-foreground: {{ theme.color_modes.dark.muted_foreground.color }};
+        --accent: {{ theme.color_modes.dark.accent.color }};
+        --accent-foreground: {{ theme.color_modes.dark.accent_foreground.color }};
+        --destructive: #a21536;
+        --destructive-foreground: {{ theme.color_modes.dark.foreground.color }};
+        --border: #452f36;
+        --input: #452f36;
+        --ring: #e56a84;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        html:root[data-color-mode='system'] {
+          --background: {{ theme.color_modes.dark.background.color }};
+          --foreground: {{ theme.color_modes.dark.foreground.color }};
+          --card: {{ theme.color_modes.dark.card.color }};
+          --card-foreground: {{ theme.color_modes.dark.card_foreground.color }};
+          --popover: #311723;
+          --popover-foreground: {{ theme.color_modes.dark.foreground.color }};
+          --primary: {{ theme.color_modes.dark.primary.color }};
+          --primary-foreground: {{ theme.color_modes.dark.primary_foreground.color }};
+          --secondary: {{ theme.color_modes.dark.secondary.color }};
+          --secondary-foreground: #000000;
+          --muted: {{ theme.color_modes.dark.muted.color }};
+          --muted-foreground: {{ theme.color_modes.dark.muted_foreground.color }};
+          --accent: {{ theme.color_modes.dark.accent.color }};
+          --accent-foreground: {{ theme.color_modes.dark.accent_foreground.color }};
+          --destructive: #a21536;
+          --destructive-foreground: {{ theme.color_modes.dark.foreground.color }};
+          --border: #452f36;
+          --input: #452f36;
+          --ring: #e56a84;
+        }
+      }
+    </style>
   </head>
   <body>
     <header class="site-header">

@@ -49,10 +49,10 @@ HubSpot after making page-content changes.
 | Theme palette and DnD grid styles        | [`theme.css`](../../base-theme/src/theme/base-theme/styles/theme.css)                       |
 | Theme editor fields                      | [`fields.json`](../../base-theme/src/theme/base-theme/fields.json)                          |
 | Example custom React module              | [`Card/index.tsx`](../../base-theme/src/theme/base-theme/components/modules/Card/index.tsx) |
-| CMS API client and route cache           | [`hubspot-cms.ts`](../../src/lib/hubspot-cms.ts)                                            |
+| CMS API client                           | [`hubspot-cms.ts`](../../src/lib/hubspot-cms.ts)                                            |
 | CMS page list                            | [`blog/page.tsx`](<../../src/app/(pages)/blog/page.tsx>)                                    |
 | CMS page metadata and iframe             | [`blog/[pageId]/page.tsx`](<../../src/app/(pages)/blog/[pageId]/page.tsx>)                  |
-| Same-origin HTML response for the iframe | [`rendered/route.ts`](<../../src/app/(pages)/blog/[pageId]/rendered/route.ts>)              |
+| Same-origin HTML response for the iframe | [`source/route.ts`](../../src/app/api/cms/pages/[pageId]/source/route.ts)                   |
 | Iframe sizing and full-width layout      | [`cms-frame.tsx`](../../src/components/cms-frame.tsx)                                       |
 
 ## Important distinction

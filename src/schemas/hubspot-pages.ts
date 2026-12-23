@@ -95,5 +95,16 @@ export const HubSpotPagesResponseSchema = z.object({
     .optional(),
 })
 
+export const CmsPageRouteSchema = z.object({
+  id: z.string(),
+  slug: z.string(),
+  title: z.string(),
+})
+
+export const CmsPageRoutesResponseSchema = z.object({
+  pages: z.array(CmsPageRouteSchema),
+})
+
 export type HubSpotPage = z.infer<typeof HubSpotPageSchema>
 export type HubSpotPagesResponse = z.infer<typeof HubSpotPagesResponseSchema>
+export type CmsPageRoute = z.infer<typeof CmsPageRouteSchema>

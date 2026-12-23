@@ -1,11 +1,169 @@
 [
   {
-    "type": "Color",
-    "name": "brand_color",
-    "label": "Primary Color",
-    "default": {
-      "color": "#c63939",
-      "opacity": 100
-    }
+    "type": "group",
+    "name": "color_modes",
+    "label": "Color modes",
+    "children": [
+      {
+        "type": "choice",
+        "name": "mode",
+        "label": "Color mode",
+        "display": "select",
+        "choices": [
+          ["system", "Follow visitor system preference"],
+          ["light", "Always light"],
+          ["dark", "Always dark"]
+        ],
+        "default": "system"
+      },
+      {
+        "type": "group",
+        "name": "light",
+        "label": "Light palette",
+        "children": [
+          {
+            "type": "color",
+            "name": "background",
+            "label": "Background",
+            "default": { "color": "#ffefef", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "foreground",
+            "label": "Text",
+            "default": { "color": "#331c22", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "card",
+            "label": "Card background",
+            "default": { "color": "#ffffff", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "card_foreground",
+            "label": "Card text",
+            "default": { "color": "#331c22", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "primary",
+            "label": "Primary",
+            "alternate_names": ["primary_color"],
+            "default": { "color": "#c63939", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "primary_foreground",
+            "label": "Primary text",
+            "default": { "color": "#ffffff", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "secondary",
+            "label": "Secondary",
+            "alternate_names": ["secondary_color"],
+            "default": { "color": "#ff8585", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "muted",
+            "label": "Muted background",
+            "default": { "color": "#fff0f3", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "muted_foreground",
+            "label": "Muted text",
+            "default": { "color": "#6e555d", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "accent",
+            "label": "Accent background",
+            "default": { "color": "#fbefe5", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "accent_foreground",
+            "label": "Accent text",
+            "default": { "color": "#522e37", "opacity": 100 }
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "name": "dark",
+        "label": "Dark palette",
+        "children": [
+          {
+            "type": "color",
+            "name": "background",
+            "label": "Background",
+            "default": { "color": "#12151c", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "foreground",
+            "label": "Text",
+            "default": { "color": "#f5e9ed", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "card",
+            "label": "Card background",
+            "default": { "color": "#130c0e", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "card_foreground",
+            "label": "Card text",
+            "default": { "color": "#fefbfb", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "primary",
+            "label": "Primary",
+            "default": { "color": "#ff7f7f", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "primary_foreground",
+            "label": "Primary text",
+            "default": { "color": "#1a1115", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "secondary",
+            "label": "Secondary",
+            "default": { "color": "#9f1b3c", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "muted",
+            "label": "Muted background",
+            "default": { "color": "#2e1f20", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "muted_foreground",
+            "label": "Muted text",
+            "default": { "color": "#b2a2a8", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "accent",
+            "label": "Accent background",
+            "default": { "color": "#5c1f1f", "opacity": 100 }
+          },
+          {
+            "type": "color",
+            "name": "accent_foreground",
+            "label": "Accent text",
+            "default": { "color": "#ffffff", "opacity": 100 }
+          }
+        ]
+      }
+    ]
   }
 ]

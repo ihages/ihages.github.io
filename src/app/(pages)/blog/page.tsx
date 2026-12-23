@@ -1,5 +1,4 @@
-import Link from 'next/link'
-
+import {CmsPageList} from '@/components/cms-page-list'
 import {getCmsPageRoutes} from '@/lib/hubspot-cms'
 
 export default async function BlogHome() {
@@ -8,15 +7,7 @@ export default async function BlogHome() {
   return (
     <div>
       <h1>CMS Pages</h1>
-      <div>
-        <ul>
-          {cmsPages.map((page) => (
-            <li key={page.id}>
-              <Link href={`/blog/${page.slug}`}>{page.title}</Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <CmsPageList initialPages={cmsPages} />
     </div>
   )
 }

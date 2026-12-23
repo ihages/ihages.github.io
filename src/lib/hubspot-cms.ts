@@ -1,27 +1,23 @@
 import 'server-only'
 
 import {
+  CmsPageRouteSchema,
   HubSpotPageSchema,
   HubSpotPagesResponseSchema,
 } from '@/schemas/hubspot-pages'
+import type {HubSpotPage} from '@/schemas/hubspot-pages'
 
 const HUBSPOT_API_URL = 'https://api.hubapi.com'
-const PAGE_ROUTE_CACHE_TTL_MS = 5 * 60 * 1000
 
-export type CmsPageRoute = {
-  id: string
-  slug: string
-  title: string
+export type {CmsPageRoute} from '@/schemas/hubspot-pages'
+
+function isArchivedCmsPage(
+  page: Pick<HubSpotPage, 'archivedAt' | 'archivedInDashboard'>
+) {
+  const archivedAt = page.archivedAt ? Date.parse(page.archivedAt) : 0
+
+  return page.archivedInDashboard === true || archivedAt > 0
 }
-
-type CmsPageRouteCache = {
-  expiresAt: number
-  routes: CmsPageRoute[]
-  routesBySlug: Map<string, CmsPageRoute>
-}
-
-let pageRouteCache: CmsPageRouteCache | undefined
-let pendingPageRouteCache: Promise<CmsPageRouteCache> | undefined
 
 function getAccessToken() {
   const accessToken = process.env.HUBSPOT_ACCESS_KEY
@@ -71,9 +67,10 @@ function slugifyPageTitle(title: string) {
     .replace(/^-|-$/g, '')
 }
 
-async function buildPageRouteCache() {
+async function buildPageRoutes() {
   const {results} = await getCmsPages()
-  const baseSlugs = results.map(
+  const activePages = results.filter((page) => !isArchivedCmsPage(page))
+  const baseSlugs = activePages.map(
     (page) => slugifyPageTitle(page.name) || `page-${page.id}`
   )
   const slugCounts = new Map<string, number>()
@@ -82,47 +79,26 @@ async function buildPageRouteCache() {
     slugCounts.set(slug, (slugCounts.get(slug) ?? 0) + 1)
   })
 
-  const routes = results.map((page, index) => {
+  const routes = activePages.map((page, index) => {
     const baseSlug = baseSlugs[index]
 
-    return {
+    return CmsPageRouteSchema.parse({
       id: page.id,
       slug:
         slugCounts.get(baseSlug) === 1 ? baseSlug : `${baseSlug}-${page.id}`,
       title: page.name,
-    }
+    })
   })
 
-  return {
-    expiresAt: Date.now() + PAGE_ROUTE_CACHE_TTL_MS,
-    routes,
-    routesBySlug: new Map(routes.map((route) => [route.slug, route])),
-  }
-}
-
-async function getPageRouteCache() {
-  if (pageRouteCache && pageRouteCache.expiresAt > Date.now()) {
-    return pageRouteCache
-  }
-
-  pendingPageRouteCache ??= buildPageRouteCache()
-    .then((cache) => {
-      pageRouteCache = cache
-      return cache
-    })
-    .finally(() => {
-      pendingPageRouteCache = undefined
-    })
-
-  return pendingPageRouteCache
+  return routes
 }
 
 export async function getCmsPageRoutes() {
-  return (await getPageRouteCache()).routes
+  return buildPageRoutes()
 }
 
 export async function getCmsPageRouteBySlug(slug: string) {
-  return (await getPageRouteCache()).routesBySlug.get(slug)
+  return (await buildPageRoutes()).find((route) => route.slug === slug)
 }
 
 export async function getPublishedTemplateSource(templatePath: string) {
@@ -141,6 +117,8 @@ export async function getPublishedTemplateSource(templatePath: string) {
 
 export async function getRenderedCmsPage(pageId: string) {
   const page = await getCmsPage(pageId)
+  if (isArchivedCmsPage(page)) return null
+
   const pageUrl = new URL(page.url)
 
   if (pageUrl.protocol !== 'https:') {

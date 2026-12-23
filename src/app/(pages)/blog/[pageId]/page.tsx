@@ -27,5 +27,7 @@ export default async function CmsPage({params}: CmsPageProps) {
   const {pageId: slug} = await params
   const page = await getPageRoute(slug)
 
-  return <CmsFrame src={`/blog/${page.slug}/rendered`} title={page.title} />
+  return (
+    <CmsFrame src={`/api/cms/pages/${page.slug}/source`} title={page.title} />
+  )
 }
